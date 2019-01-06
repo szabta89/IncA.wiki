@@ -1,0 +1,16 @@
+We are actively working on making IncA available outside of MPS, this way making it easy to integrate IncA with other IDEs, as well. Before we provide details about our actual roadmap, let us revisit the main components of an incremental IncA analysis. 
+
+1. Metamodel: The IncA analysis needs to be written against an MPS language. For example, when analyzing source code, the MPS language is the grammar of the code’s language. When analyzing a control flow graph, the metamodel describes the format of the graphs.
+2. Analysis: The analysis needs to be written in the IncA language.
+3. Initial model (or program in other words): The analysis operates on a model, and IncA caches analysis-specific information about the model. The model must adhere to the metamodel from above. When analyzing source code, this model is the source code. When analyzing a control flow graph, it is a description of that graph. IncA provides an interface with which it can be informed about the initial model.
+4. Model changes: The model can change over time and IncA can react to these changes. IncA provides an interface with which it can be informed about changes to the model.
+5. Analysis results:
+- Given the metamodel, the analysis, the initial model, IncA’s run-time system computes the initial analysis result.
+- Given subsequent model changes, IncA’s run-time system computes changes to the initial analysis result. IncA indicates what has changed by notifying user-provided observers.
+
+Ultimately, our end goal is to make it possible to define and use all five of these components without MPS. However, we defined a series of steps to get there, which we describe next. This document will be updated as we make progress in this line of work. 
+
+
+
+
+ 
