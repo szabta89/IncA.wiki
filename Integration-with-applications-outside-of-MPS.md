@@ -93,6 +93,27 @@ For now, the analysis needs to be defined inside MPS. We believe that all the ID
 
 # Initial model
 
+Given the metamodel definition from before, if you define a model in a text format that adheres to the metamodel, we can automatically import that into an MPS AST. This way you can immediately try out your previously defined analysis on example inputs. 
 
+Using the grammar of the `WHILE` language from before, an example model could look like as follows:
+
+```
+Block([
+
+Declare("x"),
+Declare("y"),
+Declare("z"),
+
+Assign("x", VarRef("y")),
+
+If(BoolLit(true),
+  Block([Assign("z", NumberLit(0))]),
+  Block([Assign("z", NumberLit(1))])
+),
+
+Print(VarRef("z"))
+
+])
+```
 
 
