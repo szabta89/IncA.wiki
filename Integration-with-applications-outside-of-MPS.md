@@ -117,7 +117,7 @@ Print(VarRef("z"))
 ```
 Once you defined the model in a text file, you can import that in MPS with the following steps:
 1. Make sure that the MPS model where you want to import to defines your MPS language containing the metamodel in the Used Languages part of the Model properties. This is mandatory because, otherwise, the importer will not find the concepts representing your metamodel elements. 
-2. Right click on the target model and select the 'Import AST Model' item. 
+2. Right click on the target model and select the `Import AST Model` item. 
 3. Select the text file describing your initial model. 
 
 After you click `Open`, the initial model will be automatically created in the target model.  
