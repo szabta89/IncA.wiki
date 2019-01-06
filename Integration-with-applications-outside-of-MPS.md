@@ -87,5 +87,6 @@ Now, you are ready to import the metamodel definition and create an MPS language
 1. Make sure that the `org.inca.integration.generic` language is used by the structure model of your MPS language. 
 2. Right click on the structure model and select the 'Import Metamodel Declaration' item. 
 3. Select the text file using the file chooser window. 
+
 The MPS concepts are automatically created according to your metamodel. 
 
