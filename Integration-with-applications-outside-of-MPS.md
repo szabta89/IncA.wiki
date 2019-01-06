@@ -85,14 +85,14 @@ constructor BinOpExpr(left:Expr, op:BinOp, right:Expr) : Expr
 constructor UnOpExpr(op:UnOp, exp:Expr) : Expr               
 ```
 
-Now, you are ready to import the metamodel definition and create an MPS language out of it:
-1. Make sure that the `org.inca.integration.generic` language is used by the structure model of your MPS language. 
-2. Right click on the structure model and select the 'Import Metamodel Declaration' item. 
-3. Select the text file using the file chooser window. 
-
-The MPS concepts are automatically created according to your metamodel. 
+Now, you are ready to import the metamodel definition and create MPS concepts representing them. If you do not yet have an MPS language, simply create an empty one. Then, right click on the structure model of your language and select the `Import Metamodel Declaration` item. Select the text file using the file chooser window. After you click `Open`, the MPS concepts are automatically created according to your metamodel. 
 
 # Analysis
 
 For now, the analysis needs to be defined inside MPS. We believe that all the IDE features that we have for the IncA language are actually really useful during the development of the analyses. Beyond the usual code completion, syntax highlighting, outline, we also have various checks helping to avoid common pitfalls, and we do provide a handy debug utility called the IncA Explorer. 
+
+# Initial model
+
+
+
 
