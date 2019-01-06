@@ -10,6 +10,44 @@ We are actively working on making IncA available outside of MPS, this way making
 
 Ultimately, our end goal is to make it possible to define and use all five of these components without MPS. However, we defined a series of steps to get there, which we describe next. This document will be updated as we make progress in this line of work. 
 
+1. Metamodel: We defined a simple grammar for the definition of metamodels. Using this grammar, you can simply write down your metamodel in a text file, and we can automatically convert the metamodel into an MPS language. 
+
+The Xtext-style grammar definition is as follows:
+```
+Metamodel: 
+	  contents += MetamodelContent*;
+
+
+MetamodelContent: 
+	  StartConstructorDeclaration
+	| ConstructorDeclaration
+	| SubsortDeclaration;
+	
+StartConstructorDeclaration: 
+	  'start' name=ID;
+	  
+ConstructorDeclaration:
+	  'constructor' name=ID '(' (params += ConstructorParam (',' params += ConstructorParam)*)? ')' ':' sort=SortNamed;
+	  
+SubsortDeclaration:
+	  'subsort' Sort '<:' Sort;
+	  
+ConstructorParam
+	  ParameterName ':' Sort;
+	  
+Sort:
+	  integer
+	| string
+	| boolean
+	| SortNamed;
+	
+SortNamed:
+	  name=ID (isList?='*')? (isOptional?='?')?
+	
+ParameterName:
+	  ID
+	| '_';
+```
 
 
 
