@@ -10,7 +10,9 @@ We are actively working on making IncA available outside of MPS, this way making
 
 Ultimately, our end goal is to make it possible to define and use all five of these components without MPS. However, we defined a series of steps to get there, which we describe next. This document will be updated as we make progress in this line of work. 
 
-1. Metamodel: We defined a simple grammar for the definition of metamodels. Using this grammar, you can simply write down your metamodel in a text file, and we can automatically convert the metamodel into an MPS language. 
+# Metamodel
+
+We defined a simple grammar for the definition of metamodels. Using this grammar, you can simply write down your metamodel in a text file, and we can automatically convert the metamodel into an MPS language. 
 
 The Xtext-style grammar definition is as follows:
 ```
@@ -89,4 +91,8 @@ Now, you are ready to import the metamodel definition and create an MPS language
 3. Select the text file using the file chooser window. 
 
 The MPS concepts are automatically created according to your metamodel. 
+
+# Analysis
+
+For now, the analysis needs to be defined inside MPS. We believe that all the IDE features that we have for the IncA language are actually really useful during the development of the analyses. Beyond the usual code completion, syntax highlighting, outline, we also have various checks helping to avoid common pitfalls, and we do provide a handy debug utility called the IncA Explorer. 
 
