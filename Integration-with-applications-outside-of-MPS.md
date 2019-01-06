@@ -10,7 +10,7 @@ We are actively working on making IncA available outside of MPS, this way making
 
 Ultimately, our end goal is to make it possible to define and use all five of these components without MPS. However, we defined a series of steps to get there, which we describe next. This document will be updated as we make progress in this line of work. 
 
-# Metamodel
+# Metamodel (MPS-independent)
 
 We defined a simple grammar for the definition of metamodels. Using this grammar, you can simply write down your metamodel in a text file, and we can automatically convert the metamodel into an MPS language. 
 
@@ -87,11 +87,11 @@ constructor UnOpExpr(op:UnOp, exp:Expr) : Expr
 
 Now, you are ready to import the metamodel definition and create MPS concepts representing them. If you do not yet have an MPS language, simply create an empty one. Then, right click on the structure model of your language and select the `Import Metamodel Declaration` item. Select the text file using the file chooser window. After you click `Open`, the MPS concepts are automatically created according to your metamodel. 
 
-# Analysis
+# Analysis (MPS-dependent)
 
 For now, the analysis needs to be defined inside MPS. We believe that all the IDE features that we have for the IncA language are actually really useful during the development of the analyses. Beyond the usual code completion, syntax highlighting, outline, we also have various checks helping to avoid common pitfalls, and we do provide a handy debug utility called the IncA Explorer. 
 
-# Initial model
+# Initial model (MPS-independent)
 
 Given the metamodel definition from before, if you define a model in a text format that adheres to the metamodel, we can automatically import that into an MPS AST. This way you can immediately try out your previously defined analysis on example inputs. 
 
@@ -115,5 +115,11 @@ Print(VarRef("z"))
 
 ])
 ```
+Once you defined the model in a text file, you can import that in MPS with the following steps:
+1. Make sure that the MPS model where you want to import to defines your MPS language containing the metamodel in the Used Languages part of the Model properties. This is mandatory because, otherwise, the importer will not find the concepts representing your metamodel elements. 
+2. Right click on the target model and select the 'Import AST Model' item. 
+3. Select the text file describing your initial model. 
+
+After you click `Open`, the initial model will be automatically created in the target model.  
 
 
