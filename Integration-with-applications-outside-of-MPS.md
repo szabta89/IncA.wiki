@@ -10,7 +10,7 @@ We are actively working on making IncA available outside of MPS, this way making
 
 Ultimately, our end goal is to make it possible to define and use all five of these components without MPS. However, we defined a series of steps to get there, which we describe next. This document will be updated as we make progress in this line of work. 
 
-# Metamodel (MPS-independent)
+# Metamodel
 
 We defined a simple grammar for the definition of metamodels. Using this grammar, you can simply write down your metamodel in a text file, and we can automatically convert the metamodel into an MPS language. 
 
@@ -87,11 +87,11 @@ constructor UnOpExpr(op:UnOp, exp:Expr) : Expr
 
 Now, you are ready to import the metamodel definition and create MPS concepts representing them. If you do not yet have an MPS language, simply create an empty one. Then, right click on the structure model of your language and select the `Import Metamodel Declaration` item. Select the text file using the file chooser window. After you click `Open`, the MPS concepts are automatically created according to your metamodel. 
 
-# Analysis (MPS-dependent)
+# Analysis
 
 For now, the analysis needs to be defined inside MPS. We believe that all the IDE features that we have for the IncA language are actually really useful during the development of the analyses. Beyond the usual code completion, syntax highlighting, outline, we also have various checks helping to avoid common pitfalls, and we do provide a handy debug utility called the IncA Explorer. 
 
-# Initial model (MPS-independent)
+# Initial model
 
 Given the metamodel definition from before, if you define a model in a text format that adheres to the metamodel, we can automatically import that into an MPS AST. This way you can immediately try out your previously defined analysis on example inputs. 
 
@@ -122,4 +122,11 @@ Once you defined the model in a text file, you can import that in MPS with the f
 
 After you click `Open`, the initial model will be automatically created in the target model.  
 
+# Model changes
+
+Given a series of textual model definitions, you can replay the series of changes deltas in your MPS model. After you have imported the initial model, you can simply select one of the root nodes in your model, right click on it, and select the `Update AST Model` item. This will import the selected model definition, compute the delta between the old AST and the new AST, and apply the delta on the old AST. Simply replacing the old AST with the new AST is against efficient icrementalization of IncA program analyses - we want to compute as precise a delta as possible. 
+
+> Of course, computing the delta efficiently is a hard problem. Our current model differencer serves only testing purposes. For real world scenarios, efficient computation of deltas may require sophisticated diffing algorithms, incremental parsing, or projectional editing (exactly what MPS offers). 
+
+If you have already initialized your IncA analysis on the initial model, then updating the model should trigger the IncA analysis to update its result, which you can observe, for example, in the IncA Explorer. 
 
