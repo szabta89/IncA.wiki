@@ -128,5 +128,9 @@ Given a series of textual model definitions, you can replay the series of change
 
 > Of course, computing the delta efficiently is a hard problem. Our current model differencer serves only testing purposes. For real world scenarios, efficient computation of deltas may require sophisticated diffing algorithms, incremental parsing, or projectional editing (exactly what MPS offers). 
 
-If you have already initialized your IncA analysis on the initial model, then updating the model should trigger the IncA analysis to update its result, which you can observe, for example, in the IncA Explorer. 
+# Analysis results
+
+The easiest way to try out an IncA analysis is to use the IncA Explorer, which is available from the `Tools` menu of MPS. You can simply load an IncA analysis and an initial model into the IncA Explorer using the "green play button". Once you have loaded them, you can already start examining the initial analysis result. Updating the model triggers the IncA analysis to update its result, which is automatically reflected in the IncA Explorer's tree viewer. 
+
+IncA also comes with a DSL to access the analysis result from MPS code. Technically, this DSL is a Java language extension. You can examine the DSL in action in the `AnalysisResultAccess` class of the `org.inca.data.test.analyses` solution. 
 
