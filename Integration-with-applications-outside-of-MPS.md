@@ -32,10 +32,10 @@ ConstructorDeclaration:
 	  'constructor' name=ID '(' (params += ConstructorParam (',' params += ConstructorParam)*)? ')' ':' sort=SortNamed;
 	  
 SubsortDeclaration:
-	  'subsort' Sort '<:' Sort;
+	  'subsort' sub=Sort '<:' sup=Sort;
 	  
 ConstructorParam
-	  ParameterName ':' Sort;
+	  name=ParameterName ':' sort=Sort;
 	  
 Sort:
 	  integer
